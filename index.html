@@ -1,3 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#102A4C" />
+  <link id="pwa-manifest-link" rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Excel Dental MRD, Practice &amp; Lab Suite v10.2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root { --sapphire: #102A4C; --teal: #0D7377; --gold: #C59B27; --pearl: #F7F9FB; }
@@ -49,7 +61,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base md:text-xl font-bold tracking-wide">EXCEL DENTAL MRD &amp; VOICE SCRIBE</h1>
-            <span class="text-[11px] bg-teal px-2 py-0.5 rounded-full font-semibold border border-white/20">v10.1 &bull; Complete Suite</span>
+            <span class="text-[11px] bg-teal px-2 py-0.5 rounded-full font-semibold border border-white/20">v10.2 &bull; Complete Suite</span>
           </div>
           <p class="text-xs text-amber-200">Excel Healthcare Service &bull; Trilingual NABH Dental, Practice, Lab &amp; Admin Suite</p>
         </div>
@@ -86,10 +98,10 @@
           <button type="button" id="universal-mic-btn" onclick="toggleUniversalVoiceNote()" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold cursor-pointer shrink-0">
             <span id="universal-mic-label">Voice Note</span>
           </button>
-          <input type="text" id="universal-voice-note" placeholder="Speak or type a quick voice note for the current tab..." class="flex-1 px-3 py-1.5 border border-slate-300 rounded-lg bg-white text-xs" />
+          <input type="text" id="universal-voice-note" placeholder="Speak or type a quick voice note for any field..." class="flex-1 px-3 py-1.5 border border-slate-300 rounded-lg bg-white text-xs" />
           <button type="button" onclick="applyUniversalVoiceNote()" class="px-3 py-1.5 rounded-lg bg-teal text-white font-bold cursor-pointer shrink-0">Insert to Active Field</button>
         </div>
-        <span id="universal-voice-status" class="text-[11px] text-slate-600">Voice note ready for any tab.</span>
+        <span id="universal-voice-status" class="text-[11px] text-slate-600">Voice mic available on every doctor entry field.</span>
       </div>
     </div>
 
@@ -163,22 +175,22 @@
             </div>
 
             <nav class="bg-white rounded-xl border border-slate-200 shadow-sm p-1.5 flex flex-wrap gap-1.5">
-              <button type="button" onclick="switchPatientSubTab('assessment')" id="psub-assessment" class="psub-btn py-2 px-2.5 rounded-lg text-xs font-bold bg-teal text-white cursor-pointer">1. Initial Assessment</button>
+              <button type="button" onclick="switchPatientSubTab('assessment')" id="psub-assessment" class="psub-btn py-2 px-2.5 rounded-lg text-xs font-bold bg-teal text-white cursor-pointer">1. Initial Assessment &amp; History</button>
               <button type="button" onclick="switchPatientSubTab('estimate')" id="psub-estimate" class="psub-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">2. Estimate</button>
               <button type="button" onclick="switchPatientSubTab('subsequent')" id="psub-subsequent" class="psub-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">3. Subsequent Visits</button>
               <button type="button" onclick="switchPatientSubTab('scribe')" id="psub-scribe" class="psub-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">4. Voice SOAP &amp; Rx</button>
               <button type="button" onclick="switchPatientSubTab('odontogram')" id="psub-odontogram" class="psub-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">5. Form MRD 04 / 04B &amp; Milk Teeth</button>
-              <button type="button" onclick="switchPatientSubTab('consent')" id="psub-consent" class="psub-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">6. Detailed Consent</button>
+              <button type="button" onclick="switchPatientSubTab('consent')" id="psub-consent" class="psub-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">6. IDA &amp; Media Consents</button>
               <button type="button" onclick="switchPatientSubTab('safety')" id="psub-safety" class="psub-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">7. Surgical &amp; Endo</button>
               <button type="button" onclick="switchPatientSubTab('radiology')" id="psub-radiology" class="psub-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">8. Imaging &amp; ID Photo</button>
               <button type="button" onclick="switchPatientSubTab('discharge')" id="psub-discharge" class="psub-btn py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">9. Discharge &amp; Edu Videos</button>
             </nav>
 
-            <!-- Sub-panel 1: Initial Assessment (Pulse & SpO2 removed per request) -->
+            <!-- Sub-panel 1: Initial Assessment + Attached Patient History File -->
             <div id="psubview-assessment" class="psub-panel space-y-4">
               <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-3 text-xs">
                 <div class="flex items-center justify-between border-b pb-2">
-                  <h3 class="font-bold text-sapphire text-base">Form MRD-02: Initial Dental Assessment &amp; Vitals</h3>
+                  <h3 class="font-bold text-sapphire text-base">Form MRD-02: Initial Dental Assessment, Vitals &amp; Patient History File</h3>
                   <span class="font-mono bg-slate-100 px-2.5 py-1 rounded border">EHS/MRD/02</span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -191,10 +203,27 @@
                   <div><label class="block font-bold text-sapphire mb-1">Diagnosis &amp; ICD-10</label><input type="text" id="ia-diagnosis" placeholder="e.g., K04.0 Irreversible Pulpitis wrt 36" class="w-full p-2.5 border rounded-lg text-sm" /></div>
                   <div><label class="block font-bold text-teal mb-1">Proposed Care Plan</label><input type="text" id="ia-care-plan" placeholder="e.g., RCT + Zirconia Crown" class="w-full p-2.5 border rounded-lg text-sm" /></div>
                 </div>
-                <button type="button" onclick="saveInitialAssessment()" class="bg-teal hover:bg-teal-800 text-white font-bold px-5 py-2.5 rounded-lg text-sm cursor-pointer">Save &amp; Sign Initial Assessment</button>
+
+                <!-- Attached File as Patient History -->
+                <div class="p-3 rounded-lg bg-slate-50 border space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <label class="block font-bold text-sapphire">Attach File as Patient History (PDF / Lab Report / Past Record / Image)</label>
+                    <span id="ia-history-file-label" class="text-[11px] text-teal font-semibold">No history file attached</span>
+                  </div>
+                  <input type="file" id="ia-history-file-input" accept=".pdf,image/*,.doc,.docx,.txt" onchange="handlePatientHistoryFile(event)" class="text-xs w-full" />
+                  <input type="text" id="ia-history-summary" placeholder="Patient history notes or attached document summary..." class="w-full p-2 border rounded-lg bg-white text-sm" />
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="saveInitialAssessment()" class="bg-teal hover:bg-teal-800 text-white font-bold px-5 py-2.5 rounded-lg text-sm cursor-pointer">Save &amp; Sign Initial Assessment</button>
+                  <button type="button" onclick="attachHistoryFileStandalone()" class="bg-sapphire hover:bg-slate-900 text-white font-bold px-4 py-2.5 rounded-lg text-sm cursor-pointer">Save Attached History File</button>
+                </div>
               </div>
-              <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
-                <h4 class="font-bold text-sapphire text-sm uppercase mb-2">Saved Initial Assessments &amp; Registration Consent</h4>
+
+              <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-2">
+                <h4 class="font-bold text-sapphire text-sm uppercase">Attached Patient History Files</h4>
+                <div id="list-PATIENT_HISTORY_FILE" class="space-y-2 text-xs"></div>
+                <h4 class="font-bold text-sapphire text-sm uppercase pt-2">Saved Initial Assessments &amp; Registration Consent</h4>
                 <div id="list-REGISTRATION_CONSENT" class="space-y-2 text-xs mb-2"></div>
                 <div id="list-INITIAL_ASSESSMENT" class="space-y-2 text-xs"></div>
               </div>
@@ -393,11 +422,11 @@
               </div>
             </div>
 
-            <!-- Sub-panel 6: Detailed Consent -->
+            <!-- Sub-panel 6: IDA Procedure Consents + Videography & Photography Consent -->
             <div id="psubview-consent" class="psub-panel hidden space-y-4">
               <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-3 text-xs">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
-                  <h3 id="consent-form-heading" class="font-bold text-sapphire text-base">Form MRD-05: Detailed Informed Consent</h3>
+                  <h3 id="consent-form-heading" class="font-bold text-sapphire text-base">Form MRD-05: IDA Procedure Consents &amp; Media Consent</h3>
                   <div class="flex gap-1 bg-slate-100 p-1 rounded-lg">
                     <button type="button" onclick="setConsentLang('en')" id="con-lang-en" class="px-2.5 py-1 rounded font-bold bg-sapphire text-white cursor-pointer">EN</button>
                     <button type="button" onclick="setConsentLang('hi')" id="con-lang-hi" class="px-2.5 py-1 rounded cursor-pointer">हिन्दी</button>
@@ -405,9 +434,29 @@
                   </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <select id="consent-procedure" onchange="updateConsentText()" class="p-2 border rounded-lg bg-white text-sm"><option>Root Canal Treatment (RCT)</option><option>Surgical Tooth Extraction / Impaction</option><option>Dental Implant Placement</option><option>Local Anesthesia / Nerve Block</option><option>Periodontal Flap Surgery</option></select>
+                  <select id="consent-procedure" onchange="updateConsentText()" class="p-2 border rounded-lg bg-white text-sm">
+                    <option value="IDA — Root Canal Treatment (Endodontics)">IDA — Root Canal Treatment (Endodontics)</option>
+                    <option value="IDA — Tooth Extraction / Surgical Impaction">IDA — Tooth Extraction / Surgical Impaction</option>
+                    <option value="IDA — Dental Implant Placement">IDA — Dental Implant Placement</option>
+                    <option value="IDA — Fixed Crown, Bridge & Veneer Prosthesis">IDA — Fixed Crown, Bridge &amp; Veneer</option>
+                    <option value="IDA — Scaling, Root Planing & Periodontal Flap Surgery">IDA — Periodontal Scaling &amp; Flap Surgery</option>
+                    <option value="IDA — Tooth-Colored Restoration / Composite">IDA — Tooth-Colored Restoration</option>
+                    <option value="IDA — Orthodontic Braces / Aligners">IDA — Orthodontic Braces / Aligners</option>
+                    <option value="IDA — Pediatric Dentistry / Pulpectomy">IDA — Pediatric Dentistry / Pulpectomy</option>
+                    <option value="IDA — Local Anesthesia Administration">IDA — Local Anesthesia</option>
+                    <option value="IDA — Dental Radiography (RVG / OPG / CBCT)">IDA — Dental Radiography</option>
+                  </select>
                   <input type="text" id="consent-tooth-cost" placeholder="Tooth FDI &amp; Cost" class="p-2 border rounded-lg text-sm" />
                 </div>
+
+                <!-- Videography & Photography Consent Checkbox -->
+                <div class="p-3 rounded-lg bg-amber-50/70 border border-amber-200 flex items-start gap-2">
+                  <input type="checkbox" id="consent-media-check" checked onchange="updateConsentText()" class="mt-0.5" />
+                  <label for="consent-media-check" class="text-xs text-slate-800">
+                    <strong>Videography &amp; Photography Consent:</strong> Include clinical photography and procedural videography permission (for patient record, case review &amp; education).
+                  </label>
+                </div>
+
                 <div id="consent-legal-text" class="p-4 bg-slate-50 border rounded-lg leading-relaxed"></div>
                 <div>
                   <div class="flex justify-between mb-1"><label class="font-bold text-sapphire">Patient Signature *</label><button type="button" onclick="clearCanvasById('sig-canvas')" class="text-red-600 cursor-pointer">Clear Pad</button></div>
@@ -417,7 +466,7 @@
                   <input type="text" id="consent-witness" placeholder="Independent Witness Name *" class="p-2 border rounded-lg text-sm" />
                   <input type="text" id="consent-doctor" placeholder="Doctor Name" class="p-2 border rounded-lg text-sm" />
                 </div>
-                <button type="button" onclick="saveDigitalConsent()" class="bg-teal text-white font-bold px-4 py-2.5 rounded-lg text-sm cursor-pointer">Save Signed Consent</button>
+                <button type="button" onclick="saveDigitalConsent()" class="bg-teal text-white font-bold px-4 py-2.5 rounded-lg text-sm cursor-pointer">Save Signed IDA &amp; Media Consent</button>
               </div>
               <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4"><div id="saved-consents-list" class="space-y-2 text-xs"></div></div>
             </div>
@@ -472,7 +521,7 @@
                   </div>
 
                   <div class="p-3 rounded-lg bg-amber-50/60 border border-amber-200 space-y-2">
-                    <label class="block font-bold text-sapphire">Photo of Identity Document (Aadhaar / ID)</label>
+                    <label class="block font-bold text-sapphire">Photo of Identity Document</label>
                     <input type="file" id="id-doc-input" accept="image/*" capture="environment" onchange="handleImageUpload(event, 'iddoc')" class="text-xs w-full" />
                     <button type="button" onclick="openCameraModal('iddoc')" class="px-3 py-1.5 rounded bg-teal text-white font-bold text-xs cursor-pointer">Capture ID Photo</button>
                     <img id="iddoc-img-preview" class="hidden h-24 rounded border bg-white p-1" alt="ID Document Preview" />
@@ -764,7 +813,7 @@
     let allAppointments = [], allLabOrders = [], allInventoryItems = [], activeBrush = "Caries", toothMap = {};
     let recognition = null, isRecording = false, lastMonthlyReportData = null;
     let regLang = "en", estLang = "en", conLang = "en", rxLang = "en";
-    let pendingRadImg = "", pendingIdDocImg = "", pendingInvImg = "", cameraTarget = "rad", cameraStream = null;
+    let pendingRadImg = "", pendingIdDocImg = "", pendingInvImg = "", pendingHistoryFile = null, cameraTarget = "rad", cameraStream = null;
     let eduVideos = [
       { title: "Oral Hygiene & Brushing Technique", url: "https://www.youtube.com/watch?v=4nQ5w0h6P3c" },
       { title: "Root Canal Treatment Patient Guide", url: "https://www.youtube.com/watch?v=0Q7v1L2m8yA" }
@@ -793,6 +842,112 @@
       if (link) link.setAttribute("href", "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest)));
       if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
     })();
+
+    // Inject a voice button next to every doctor text/textarea entry field automatically
+    function attachPerFieldVoiceButtons() {
+      const fieldIds = [
+        "ia-bp", "ia-rbs", "ia-treated-by", "ia-diagnosis", "ia-care-plan", "ia-history-summary",
+        "est-preset-tooth", "est-duration", "est-notes",
+        "sv-visit-no", "sv-tooth", "sv-treatment",
+        "raw-transcript", "soap-complaint", "soap-findings", "soap-diagnosis", "soap-plan", "soap-rx",
+        "dental-chart-note", "perio-tooth", "perio-ppd",
+        "consent-tooth-cost", "consent-witness", "consent-doctor",
+        "la-proc", "la-agent", "la-batch", "endo-tooth", "endo-irrigant", "endo-obturation", "endo-c1-awl", "endo-c2-awl", "endo-c3-awl",
+        "rad-region", "rad-findings", "dis-diag", "dis-proc", "dis-followup",
+        "lab-patient-name", "lab-name", "lab-shade", "inv-item-name", "auto-load", "inc-person", "inc-capa"
+      ];
+      fieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el || el.dataset.voiceAttached) return;
+        el.dataset.voiceAttached = "1";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = "Mic";
+        btn.title = "Dictate into this field";
+        btn.className = "mt-1 px-2 py-0.5 rounded bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-[10px] font-bold cursor-pointer";
+        btn.onclick = () => dictateIntoField(id, btn);
+        el.insertAdjacentElement("afterend", btn);
+      });
+    }
+
+    function dictateIntoField(fieldId, btnEl) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const target = document.getElementById(fieldId);
+      if (!target) return;
+      if (!SR) {
+        const spoken = prompt("Enter or paste dictated text for this field:");
+        if (spoken) target.value = target.value.trim() ? target.value.trim() + " " + spoken.trim() : spoken.trim();
+        return;
+      }
+      const rec = new SR();
+      rec.lang = "en-IN";
+      rec.interimResults = false;
+      if (btnEl) btnEl.textContent = "Listening...";
+      rec.onresult = ev => {
+        const txt = Array.from(ev.results).map(r => r[0].transcript).join(" ").trim();
+        if (txt) target.value = target.value.trim() ? target.value.trim() + " " + txt : txt;
+      };
+      rec.onend = () => { if (btnEl) btnEl.textContent = "Mic"; };
+      rec.onerror = () => { if (btnEl) btnEl.textContent = "Mic"; };
+      rec.start();
+    }
+
+    // Inject a compact file upload button next to form fields so every field has file upload provision
+    function attachPerFieldFileUploads() {
+      const fileFieldIds = [
+        "ia-history-summary", "ia-diagnosis", "ia-care-plan",
+        "est-notes", "sv-treatment", "soap-findings", "soap-rx",
+        "dental-chart-note", "perio-ppd", "consent-tooth-cost",
+        "la-batch", "endo-obturation", "rad-findings", "dis-proc",
+        "lab-shade", "inv-item-name", "auto-load", "inc-capa"
+      ];
+      fileFieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el || el.dataset.fileAttached) return;
+        el.dataset.fileAttached = "1";
+        const inp = document.createElement("input");
+        inp.type = "file";
+        inp.accept = ".pdf,image/*,.doc,.docx,.txt";
+        inp.className = "mt-1 ml-1 text-[10px] text-slate-600";
+        inp.onchange = ev => {
+          const f = ev.target.files && ev.target.files[0];
+          if (!f) return;
+          const tag = `[File: ${f.name}]`;
+          el.value = el.value.trim() ? el.value.trim() + " " + tag : tag;
+          if (id === "ia-history-summary") handlePatientHistoryFile(ev);
+        };
+        el.insertAdjacentElement("afterend", inp);
+      });
+    }
+
+    function handlePatientHistoryFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const lbl = document.getElementById("ia-history-file-label");
+      if (lbl) lbl.textContent = "Selected: " + file.name + " (" + Math.max(1, Math.round(file.size / 1024)) + " KB)";
+      const reader = new FileReader();
+      reader.onload = e => {
+        pendingHistoryFile = { name: file.name, type: file.type || "file", dataUrl: e.target.result };
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function attachHistoryFileStandalone() {
+      if (!activePatient) { alert("Select a patient first."); return; }
+      const sum = document.getElementById("ia-history-summary").value.trim();
+      if (!pendingHistoryFile && !sum) { alert("Select a history file or enter a history summary."); return; }
+      const ok = await saveNABHForm("PATIENT_HISTORY_FILE", "Patient History File", {
+        file_name: pendingHistoryFile ? pendingHistoryFile.name : "History Note",
+        file_data: pendingHistoryFile ? pendingHistoryFile.dataUrl : null,
+        summary: sum
+      });
+      if (ok) {
+        pendingHistoryFile = null;
+        document.getElementById("ia-history-summary").value = "";
+        document.getElementById("ia-history-file-label").textContent = "Saved to patient history";
+        alert("Patient history file saved!");
+      }
+    }
 
     function switchTopTab(name) {
       ["dashboard", "patients", "appointments", "billing", "reports", "admin"].forEach(s => {
@@ -877,10 +1032,16 @@
     function updateConsentText() {
       const proc = document.getElementById("consent-procedure").value;
       const p = getClinicProfile();
+      const mediaChecked = document.getElementById("consent-media-check") ? document.getElementById("consent-media-check").checked : true;
+      const mediaNote = {
+        en: mediaChecked ? " Includes informed consent for clinical photography and procedural videography for dental records and education." : "",
+        hi: mediaChecked ? " इसमें दंत रिकॉर्ड और शैक्षणिक उद्देश्य हेतु फोटोग्राफी व वीडियोग्राफी की सहमति भी शामिल है।" : "",
+        gu: mediaChecked ? " તેમાં ડેન્ટલ રેકોર્ડ અને શૈક્ષણિક હેતુ માટે ફોટોગ્રાફી તથા વીડિયોગ્રાફીની સંમતિ પણ સામેલ છે." : ""
+      };
       const texts = {
-        en: `<p><strong>Detailed Informed Consent:</strong> I authorize <strong>${p.doctor}</strong> (${p.regno}) to perform <strong>${proc}</strong>. Procedure steps, expected outcomes, pain/bleeding/swelling risks, alternative treatments, and post-care precautions were explained in detail in English.</p>`,
-        hi: `<p><strong>विस्तृत सूचित सहमति:</strong> मैं <strong>${p.doctor}</strong> (${p.regno}) को <strong>${proc}</strong> करने की अनुमति देता/देती हूँ। उपचार की प्रक्रिया, संभावित जोखिम, वैकल्पिक विकल्प और देखभाल के निर्देश हिन्दी में विस्तार से समझाए गए हैं।</p>`,
-        gu: `<p><strong>વિગતવાર જાણકાર સંમતિ:</strong> હું <strong>${p.doctor}</strong> (${p.regno}) ને <strong>${proc}</strong> કરવાની સંમતિ આપું છું. સારવારની પ્રક્રિયા, સંભવિત જોખમો, વૈકલ્પિક વિકલ્પો અને કાળજીની સૂચનાઓ ગુજરાતીમાં વિગતવાર સમજાવવામાં આવી છે.</p>`
+        en: `<p><strong>IDA Procedure Consent:</strong> I authorize <strong>${p.doctor}</strong> (${p.regno}) to perform <strong>${proc}</strong>. Indications, step-by-step procedure, clinical risks, alternative options, and post-procedure care have been explained in English.${mediaNote.en}</p>`,
+        hi: `<p><strong>IDA प्रक्रिया सहमति:</strong> मैं <strong>${p.doctor}</strong> (${p.regno}) को <strong>${proc}</strong> करने की सहमति देता/देती हूँ। प्रक्रिया, संभावित जोखिम, वैकल्पिक विकल्प और देखभाल हिन्दी में समझाए गए हैं।${mediaNote.hi}</p>`,
+        gu: `<p><strong>IDA પ્રક્રિયા સંમતિ:</strong> હું <strong>${p.doctor}</strong> (${p.regno}) ને <strong>${proc}</strong> કરવાની સંમતિ આપું છું. પ્રક્રિયા, સંભવિત જોખમો, વૈકલ્પિક વિકલ્પો અને કાળજી ગુજરાતીમાં સમજાવવામાં આવી છે.${mediaNote.gu}</p>`
       };
       document.getElementById("consent-legal-text").innerHTML = texts[conLang] || texts.en;
     }
@@ -931,7 +1092,6 @@
       return true;
     }
 
-    // Voice note support across ALL tabs
     function initSpeechRecognition() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) return;
@@ -983,7 +1143,6 @@
       }
     }
 
-    // Photo & Camera capture for X-Ray, Identity Document Photo & Photo Inventory
     function setCapturedImagePreview(target, dataUrl) {
       if (target === "rad") {
         pendingRadImg = dataUrl;
@@ -1041,7 +1200,6 @@
       document.getElementById("camera-capture-modal").style.display = "none";
     }
 
-    // Live Calendar helpers
     function updateLiveCalendarUI() {
       const clockEl = document.getElementById("live-calendar-clock");
       if (clockEl) clockEl.textContent = "Live Clinic Clock: " + new Date().toLocaleString("en-IN");
@@ -1088,7 +1246,8 @@
       ["auto-date","bmw-date","sv-date","appt-date","appt-filter-date","live-calendar-date"].forEach(id => { const el = document.getElementById(id); if (el) el.value = today; });
       const mp = document.getElementById("report-month-picker"); if (mp) mp.value = today.slice(0, 7);
       setRegLang("en"); setEstimateLang("en"); setConsentLang("en"); setRxLang("en"); updateConsentText();
-      initAllSignaturePads(); initSpeechRecognition(); renderOdontogramGrid(); renderDentalChartSummary(); renderEstimateTable(); renderBillingTable(); renderEduVideosList(); updateLiveCalendarUI();
+      initAllSignaturePads(); initSpeechRecognition(); attachPerFieldVoiceButtons(); attachPerFieldFileUploads();
+      renderOdontogramGrid(); renderDentalChartSummary(); renderEstimateTable(); renderBillingTable(); renderEduVideosList(); updateLiveCalendarUI();
       setInterval(updateLiveCalendarUI, 30000);
       db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
       const { data: { session } } = await db.auth.getSession();
@@ -1196,6 +1355,7 @@
         const arr = activePatientForms.filter(x => x.form_type === type);
         el.innerHTML = arr.length ? arr.map(x => `<div class="p-3 rounded-lg border bg-slate-50"><div class="font-bold text-sapphire">${new Date(x.created_at).toLocaleString("en-IN")}</div>${fn(x)}</div>`).join("") : (type === "REGISTRATION_CONSENT" ? "" : `<p class="text-slate-400">No entries yet.</p>`);
       };
+      renderList("PATIENT_HISTORY_FILE", f => `<p><strong>File:</strong> ${f.form_data.file_name || 'History'} &bull; ${f.form_data.summary || ''}</p>` + (f.form_data.file_data ? `<a href="${f.form_data.file_data}" download="${f.form_data.file_name || 'history_file'}" class="inline-block mt-1 px-2.5 py-1 rounded bg-sapphire text-white text-[11px] font-bold">Download Attached File</a>` : ""));
       renderList("REGISTRATION_CONSENT", f => `<p>DOB: ${f.form_data.dob||'-'} &bull; Treated by: ${f.form_data.treated_by||f.dentist_name||'-'}</p>` + (f.form_data.patient_signature_data ? `<img src="${f.form_data.patient_signature_data}" class="h-10 border bg-white mt-1"/>` : ""));
       renderList("INITIAL_ASSESSMENT", f => `<p>Treated by: <strong>${f.form_data.treated_by||f.dentist_name||'-'}</strong> &bull; BP: ${f.form_data.bp||'-'} | RBS: ${f.form_data.rbs||'-'} | Pain: ${f.form_data.pain||'-'} | Dx: ${f.form_data.diagnosis||'-'} | Plan: ${f.form_data.care_plan||'-'}</p>`);
       renderList("FINANCIAL_ESTIMATE", f => `<p>Net: &#8377;${Number(f.form_data.grand_total||0).toLocaleString("en-IN")} (${f.form_data.language_label||''})</p>`);
@@ -1216,7 +1376,12 @@
 
     async function saveInitialAssessment() {
       const treated = document.getElementById("ia-treated-by").value.trim() || getClinicProfile().doctor;
-      const ok = await saveNABHForm("INITIAL_ASSESSMENT", "Initial Assessment", { treated_by: treated, bp: document.getElementById("ia-bp").value, rbs: document.getElementById("ia-rbs").value, pain: document.getElementById("ia-pain").value, diagnosis: document.getElementById("ia-diagnosis").value, care_plan: document.getElementById("ia-care-plan").value });
+      const hSum = document.getElementById("ia-history-summary").value.trim();
+      const ok = await saveNABHForm("INITIAL_ASSESSMENT", "Initial Assessment", { treated_by: treated, bp: document.getElementById("ia-bp").value, rbs: document.getElementById("ia-rbs").value, pain: document.getElementById("ia-pain").value, diagnosis: document.getElementById("ia-diagnosis").value, care_plan: document.getElementById("ia-care-plan").value, history_summary: hSum });
+      if (pendingHistoryFile) {
+        await saveNABHForm("PATIENT_HISTORY_FILE", "Patient History File", { file_name: pendingHistoryFile.name, file_data: pendingHistoryFile.dataUrl, summary: hSum });
+        pendingHistoryFile = null;
+      }
       if (ok) alert("Saved!");
     }
     async function saveSubsequentVisit() { const tr = document.getElementById("sv-treatment").value.trim(); if (!tr) return; const ok = await saveNABHForm("SUBSEQUENT_VISIT", "Subsequent Visit", { visit_no: document.getElementById("sv-visit-no").value, visit_date: document.getElementById("sv-date").value, tooth: document.getElementById("sv-tooth").value, pain: document.getElementById("sv-pain").value, treatment_provided: tr, consent_status: document.getElementById("sv-consent-status").value, next_date: document.getElementById("sv-next-date").value }); if (ok) { document.getElementById("sv-treatment").value = ""; alert("Saved!"); } }
@@ -1289,7 +1454,7 @@
       el.innerHTML = `<strong>Caries Classification:</strong> ${cClass} (${cAct}) &bull; <strong>Marked Teeth:</strong> ${marked.length ? marked.join(", ") : "None"} ${note ? "&bull; <strong>Note:</strong> " + note : ""}`;
     }
 
-    async function saveDigitalConsent() { if (!activePatient) return; if (isCanvasBlank("sig-canvas")) { alert("Sign consent first."); return; } const w = document.getElementById("consent-witness").value.trim(); if (!w) { alert("Witness required."); return; } const { error } = await db.from("consents").insert([{ patient_id: activePatient.id, procedure_name: document.getElementById("consent-procedure").value, patient_signature_data: document.getElementById("sig-canvas").toDataURL("image/png"), tooth_cost: document.getElementById("consent-tooth-cost").value, language_explained: conLang, witness_name: w, doctor_name: document.getElementById("consent-doctor").value }]); if (!error) { clearCanvasById("sig-canvas"); alert("Consent saved!"); await loadSavedConsents(); } }
+    async function saveDigitalConsent() { if (!activePatient) return; if (isCanvasBlank("sig-canvas")) { alert("Sign consent first."); return; } const w = document.getElementById("consent-witness").value.trim(); if (!w) { alert("Witness required."); return; } const mediaIncluded = document.getElementById("consent-media-check") ? document.getElementById("consent-media-check").checked : true; const procLabel = document.getElementById("consent-procedure").value + (mediaIncluded ? " + Videography & Photography Consent" : ""); const { error } = await db.from("consents").insert([{ patient_id: activePatient.id, procedure_name: procLabel, patient_signature_data: document.getElementById("sig-canvas").toDataURL("image/png"), tooth_cost: document.getElementById("consent-tooth-cost").value, language_explained: conLang, witness_name: w, doctor_name: document.getElementById("consent-doctor").value }]); if (!error) { clearCanvasById("sig-canvas"); alert("Consent saved!"); await loadSavedConsents(); } }
     async function loadSavedConsents() { if (!activePatient) return; const { data } = await db.from("consents").select("*").eq("patient_id", activePatient.id).order("signed_at", { ascending: false }); activePatientConsents = data || []; document.getElementById("sv-existing-consents-summary").textContent = "Consents on file: " + (activePatientConsents.map(c => c.procedure_name).join(", ") || "None"); document.getElementById("saved-consents-list").innerHTML = activePatientConsents.map(c => `<div class="p-2.5 border rounded bg-slate-50 flex justify-between items-center"><div><strong>${c.procedure_name}</strong> (${c.language_explained||''}) &bull; Witness: ${c.witness_name||''}</div>${c.patient_signature_data?`<img src="${c.patient_signature_data}" class="h-10 border bg-white"/>`:''}</div>`).join(""); }
 
     let estimateItems = [{ proc: "Consultation & RVG", tooth: "36", qty: 1, fee: 500 }];
